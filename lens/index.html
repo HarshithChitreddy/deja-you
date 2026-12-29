@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Déjà You</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" as="image" href="./a/sheet.webp"><link rel="preload" as="image" href="./a/hero.webp">
+<style>
+@font-face{font-family:"Bagel Fat One";src:url(./a/bagel-fat-one.woff2) format("woff2");font-display:block}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#ff5d4b;color:#2b1326;color-scheme:light;font:400 18px/1.25 "Bagel Fat One",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#safe{position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+section{position:fixed;left:var(--x);top:var(--y);width:var(--w);height:var(--h);display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+section>*{margin:0}
+button{pointer-events:auto;font:inherit;color:inherit;border:0;cursor:pointer;min-height:52px;border-radius:14px;padding:8px 22px;background:#fff;touch-action:manipulation}
+button{transition:transform .08s,filter .08s}button.down{transform:scale(.93);filter:brightness(.88)}button[aria-busy=true]{opacity:.75}
+button:focus-visible{outline:4px solid #2f47e8;outline-offset:3px}
+h1{font-weight:400;font-size:clamp(46px,calc(var(--w)*.2),84px);line-height:.95;padding-top:4%}
+h2{font-weight:400;font-size:32px;line-height:1.05}
+#title p{padding-top:8px;max-width:15em;font-size:18px}
+#over{padding-top:5%}
+#final{font-size:clamp(76px,calc(var(--w)*.27),120px);line-height:1}
+#best{color:#2f47e8;font-size:22px}
+#pause{background:rgba(255,227,181,.93);justify-content:center;gap:6px}
+#bar{position:fixed;left:var(--x);width:var(--w);top:calc(var(--y) + var(--h));height:var(--strip);display:flex;align-items:center;gap:8px}
+#bar button{min-height:54px}
+#go{flex:1;background:#2f47e8;color:#fff;font-size:25px;padding:6px 10px;white-space:nowrap}
+#trophy,#sound{flex:none;width:54px;padding:0;display:grid;place-items:center}
+#trophy{background:#ffc21a}#sound{background:#f0e4d0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Game. Drag to run, or use the arrow keys."></canvas><div id="safe"></div>
+<section id="title"><h1>Déjà You</h1><p id="tag">Every photo brings back an old you. Don’t bump into yourself.</p></section>
+<section id="over" hidden><h2>You ran into you</h2><p id="ago"></p><div id="final">0</div><p id="best"></p></section>
+<section id="pause" hidden><h2>Paused</h2><p>The old yous are waiting.</p></section>
+<nav id="bar"><button id="go">Play</button>
+<button id="trophy" aria-label="Leaderboard" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2b1326" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0z" fill="#2b1326"/><path d="M7 5.500H3.500C3.500 9 5 10.500 7.300 10.700M17 5.500h3.500c0 3.500-1.500 5-3.800 5.200M12 15v4M8 20h8"/></svg></button>
+<button id="sound" aria-label="Sound" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2b1326" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z" fill="#2b1326"/><path id="waves" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path id="cross" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></nav>
+<p class="sr" id="live" aria-live="polite"></p>
+<script src="./a/app.js"></script>
+</body>
+</html>

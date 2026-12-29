@@ -1,0 +1,14 @@
+{
+  "name": "deja-you",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "node --test tests/game.test.mjs"
+  },
+  "devDependencies": {
+    "@snap/web-lens-api": "0.3.0",
+    "esbuild": "0.25.10",
+    "three": "0.180.0"
+  }
+}
