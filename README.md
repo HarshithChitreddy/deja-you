@@ -1,5 +1,7 @@
 # Déjà You
 
+**[Play it on Snapchat](https://snapchat.com/t/INqVqRCZ)**
+
 A one-thumb arcade game for Snapchat (a Web Lens). Collect photos, but every photo brings back an old you running the path you just ran. Don't bump into yourself. Grab the camera to freeze the old yous, then smash them.
 
 ## Run it
